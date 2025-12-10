@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fólkvangr Timer</title>
+<style>
+body { background:#101018; color:white; font-family:Arial; text-align:center; }
+table { margin:auto; width:60%; margin-top:20px; }
+td, th { padding:8px; border-bottom:1px solid #333; }
+input, select { padding:6px; background:#1b1b29; color:white; border:1px solid #333; }
+button { padding:6px 12px; background:#333; color:white; border:none; cursor:pointer; }
+button:hover { background:#555; }
+</style>
+</head>
+<body>
+<h2>Fólkvangr Boss Timer - Online</h2>
+
+<form action="/add" method="post">
+  Piso: <select name="piso">
+    <option>1</option><option>2</option><option>3</option><option>4</option>
+  </select>
+  Boss: <select name="boss">
+    <option>3</option><option>7</option><option>9</option><option>1</option>
+  </select>
+  Hora Kill: <input type="text" name="hora" placeholder="HH:MM" required>
+  <button>Registrar</button>
+</form>
+
+<table>
+<tr><th>Piso</th><th>Boss</th><th>Respawn</th><th>Restante (min)</th></tr>
+{% for r in data.records %}
+<tr>
+<td>{{r.piso}}</td>
+<td>{{r.boss}}</td>
+<td>{{r.respawn[11:16]}}</td>
+<td>{{r.remaining}}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/clear"><button>Limpar Tudo</button></a>
+
+<p style="margin-top:20px;color:#888">Feito por Lipex - Guilda OldBoys</p>
+
+</body>
+</html>
